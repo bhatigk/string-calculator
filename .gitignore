@@ -1,0 +1,6 @@
+.bundle/
+vendor/
+coverage/
+.rspec_status
+*.swp
+.DS_Store
