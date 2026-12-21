@@ -130,5 +130,16 @@ RSpec.describe "StringCalculator" do
 			expect(StringCalculator.new.add("//[***]\n1***2***3")).to eq(6)
 		end
 
+		it "supports multiple delimiters with different lengths" do
+			expect(StringCalculator.new.add("//[**][%%]\n1**2%%3")).to eq(6)
+		end
+
+		it "supports multiple delimiters with special characters" do
+			expect(StringCalculator.new.add("//[***][##]\n1***2##3")).to eq(6)
+		end
+
+		it "supports multiple delimiters with numbers greater than 1000" do
+			expect(StringCalculator.new.add("//[**][%%]\n1**1001%%3")).to eq(4)
+		end
   end
 end
