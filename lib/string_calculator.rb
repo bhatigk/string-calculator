@@ -1,22 +1,16 @@
-
 class StringCalculator
-  def add(numbers)
-    return 0 if numbers.empty?
+	def add(numbers)
+		return 0 if numbers.empty?
 
-    delimiter, numbers = extract_delimiter(numbers)
-    parsed_numbers = numbers.split(delimiter).map(&:to_i)
+		delimiter, numbers = extract_delimiter(numbers)
+		parsed_numbers = numbers.split(delimiter).map(&:to_i)
 
-    negatives = parsed_numbers.select(&:negative?)
+		validate_negatives!(parsed_numbers)
 
-    if negatives.any?
-      raise ArgumentError, "negatives not allowed: #{negatives.join(', ')}"
-    end
+		parsed_numbers.reject { |number| number > 1000 }.sum
+	end
 
-    parsed_numbers.select{|num| num <= 1000}.sum
-  end
-
-  private
-
+	private
 
 	def extract_delimiter(numbers)
 		default_delimiter = /,|\n/
@@ -35,5 +29,12 @@ class StringCalculator
 			end
 
 		[Regexp.union(delimiters), numbers]
+	end
+
+	def validate_negatives!(numbers)
+		negatives = numbers.select(&:negative?)
+		return if negatives.empty?
+
+		raise ArgumentError, "negatives not allowed: #{negatives.join(', ')}"
 	end
 end

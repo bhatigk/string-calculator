@@ -141,5 +141,24 @@ RSpec.describe "StringCalculator" do
 		it "supports multiple delimiters with numbers greater than 1000" do
 			expect(StringCalculator.new.add("//[**][%%]\n1**1001%%3")).to eq(4)
 		end
+
+		it "rejects negative numbers with custom delimiters" do
+			expect {
+				StringCalculator.new.add("//[***]\n1***-2***-3")
+			}.to raise_error(
+				ArgumentError,
+				"negatives not allowed: -2, -3"
+			)
+		end
+
+		it "rejects negative numbers even when positive numbers exceed 1000" do
+			expect {
+				StringCalculator.new.add("1001,-2")
+			}.to raise_error(ArgumentError, "negatives not allowed: -2")
+		end
+
+		it "handles multiple regex-special-character delimiters" do
+			expect(StringCalculator.new.add("//[.][*]\n1.2*3")).to eq(6)
+		end
   end
 end
