@@ -12,7 +12,7 @@ class StringCalculator
       raise ArgumentError, "negatives not allowed: #{negatives.join(', ')}"
     end
 
-    parsed_numbers.sum
+    parsed_numbers.select{|num| num <= 1000}.sum
   end
 
   private

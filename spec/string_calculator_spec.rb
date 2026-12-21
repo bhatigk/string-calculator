@@ -89,5 +89,21 @@ RSpec.describe "StringCalculator" do
 				calculator.add("-5")
 			}.to raise_error(ArgumentError, /negatives not allowed: -5/)
 		end
+
+		it "ignores numbers greater than 1000" do
+			expect(StringCalculator.new.add("2,1001")).to eq(2)
+		end
+
+		it "includes 1000 in the calculation" do
+			expect(StringCalculator.new.add("1000,2")).to eq(1002)
+		end
+
+		it "returns zero when all numbers are greater than 1000" do
+			expect(StringCalculator.new.add("1001,1002")).to eq(0)
+		end
+
+		it "ignores numbers greater than 1000 with other numbers" do
+			expect(StringCalculator.new.add("1,2,1000,1001")).to eq(1003)
+		end
   end
 end
