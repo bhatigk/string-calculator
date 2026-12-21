@@ -47,5 +47,23 @@ RSpec.describe "StringCalculator" do
 
 			expect(calculator.add("1\n2\n3\n4")).to eq(10)
 		end
+
+		it "supports a custom delimiter" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("//;\n1;2")).to eq(3)
+		end
+
+		it "supports another custom delimiter" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("//#\n1#2#3")).to eq(6)
+		end
+
+		it "continues supporting default delimiters without custom delimiter" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("1,2\n3")).to eq(6)
+		end
   end
 end
