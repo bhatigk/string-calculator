@@ -117,5 +117,18 @@ RSpec.describe "StringCalculator" do
 		it "supports special characters as delimiters" do
 			expect(StringCalculator.new.add("//[.]\n1.2.3")).to eq(6)
 		end
+
+		it "supports multiple custom delimiters" do
+			expect(StringCalculator.new.add("//[*][%]\n1*2%3")).to eq(6)
+		end
+
+		it "supports multiple custom delimiters with repeated separators" do
+			expect(StringCalculator.new.add("//[*][%]\n1*2%3*4")).to eq(10)
+		end
+
+		it "continues supporting single custom delimiters" do
+			expect(StringCalculator.new.add("//[***]\n1***2***3")).to eq(6)
+		end
+
   end
 end

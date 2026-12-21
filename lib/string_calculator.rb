@@ -21,18 +21,19 @@ class StringCalculator
 	def extract_delimiter(numbers)
 		default_delimiter = /,|\n/
 
-		if numbers.start_with?("//")
-			delimiter, numbers = numbers.split("\n", 2)
+		return [default_delimiter, numbers] unless numbers.start_with?("//")
 
-			if delimiter.start_with?("//[")
-				delimiter = delimiter.match(/\[(.*?)\]/)[1]
+		delimiter_line, numbers = numbers.split("\n", 2)
+		delimiter_definition = delimiter_line[2..]
+
+
+		delimiters =
+			if delimiter_definition.start_with?("[")
+				delimiter_definition.scan(/\[(.*?)\]/).flatten
 			else
-				delimiter = delimiter[2..]
+				[delimiter_definition]
 			end
 
-			[Regexp.new(Regexp.escape(delimiter)), numbers]
-		else
-			[default_delimiter, numbers]
-		end
+		[Regexp.union(delimiters), numbers]
 	end
 end
