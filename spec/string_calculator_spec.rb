@@ -65,5 +65,29 @@ RSpec.describe "StringCalculator" do
 
 			expect(calculator.add("1,2\n3")).to eq(6)
 		end
+
+		it "raises an exception when a negative number is provided" do
+			calculator = StringCalculator.new
+
+			expect {
+				calculator.add("1,-2")
+			}.to raise_error(ArgumentError, /negatives not allowed: -2/)
+		end
+
+		it "includes all negative numbers in the exception message" do
+			calculator = StringCalculator.new
+
+			expect {
+				calculator.add("1,-2,-4")
+			}.to raise_error(ArgumentError, /negatives not allowed: -2, -4/)
+		end
+
+		it "raises an exception for a single negative number" do
+			calculator = StringCalculator.new
+
+			expect {
+				calculator.add("-5")
+			}.to raise_error(ArgumentError, /negatives not allowed: -5/)
+		end
   end
 end
