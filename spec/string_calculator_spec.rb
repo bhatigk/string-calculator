@@ -17,5 +17,17 @@ RSpec.describe "StringCalculator" do
 
 			expect(calculator.add("1,5")).to eq(6)
 		end
+
+		it "handles an unknown amount of numbers" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("1,2,3,4,5")).to eq(15)
+		end
+
+		it "handles multiple numbers including zero" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("0,5,10,15")).to eq(30)
+		end
   end
 end
