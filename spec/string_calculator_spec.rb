@@ -29,5 +29,23 @@ RSpec.describe "StringCalculator" do
 
 			expect(calculator.add("0,5,10,15")).to eq(30)
 		end
+
+		it "handles newlines between numbers" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("1\n2")).to eq(3)
+		end
+
+		it "handles commas and newlines together" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("1\n2,3")).to eq(6)
+		end
+
+		it "handles multiple newlines between numbers" do
+			calculator = StringCalculator.new
+
+			expect(calculator.add("1\n2\n3\n4")).to eq(10)
+		end
   end
 end
