@@ -17,16 +17,22 @@ class StringCalculator
 
   private
 
-  def extract_delimiter(numbers)
-    default_delimiter = /,|\n/
 
-    if numbers.start_with?("//")
-      delimiter, numbers = numbers.split("\n", 2)
-      delimiter = Regexp.escape(delimiter[2..])
+	def extract_delimiter(numbers)
+		default_delimiter = /,|\n/
 
-      [Regexp.new(delimiter), numbers]
-    else
-      [default_delimiter, numbers]
-    end
-  end
+		if numbers.start_with?("//")
+			delimiter, numbers = numbers.split("\n", 2)
+
+			if delimiter.start_with?("//[")
+				delimiter = delimiter.match(/\[(.*?)\]/)[1]
+			else
+				delimiter = delimiter[2..]
+			end
+
+			[Regexp.new(Regexp.escape(delimiter)), numbers]
+		else
+			[default_delimiter, numbers]
+		end
+	end
 end

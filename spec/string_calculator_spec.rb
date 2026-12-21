@@ -105,5 +105,17 @@ RSpec.describe "StringCalculator" do
 		it "ignores numbers greater than 1000 with other numbers" do
 			expect(StringCalculator.new.add("1,2,1000,1001")).to eq(1003)
 		end
+
+		it "supports a delimiter of multiple characters" do
+			expect(StringCalculator.new.add("//[***]\n1***2***3")).to eq(6)
+		end
+
+		it "supports another multi-character delimiter" do
+			expect(StringCalculator.new.add("//[###]\n1###2###3")).to eq(6)
+		end
+
+		it "supports special characters as delimiters" do
+			expect(StringCalculator.new.add("//[.]\n1.2.3")).to eq(6)
+		end
   end
 end
